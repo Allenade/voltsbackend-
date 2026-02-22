@@ -13,7 +13,7 @@ app.get("/", (req, res) => {
   res.json({ message: "Volts API", ok: true });
 });
 
-// Keep-alive route for external cron (e.g. cron-job.org) to hit so free-tier hosting doesn't sleep
+// corn job
 app.get("/api/health", (req, res) => {
   res.json({ ok: true, timestamp: new Date().toISOString() });
 });
@@ -30,6 +30,8 @@ const dashboardRoutes = require("./routes/dashboardRoutes");
 app.use("/api/dashboard", dashboardRoutes);
 const categoryRoutes = require("./routes/categoryRoutes");
 app.use("/api/categories", categoryRoutes);
+const uploadRoutes = require("./routes/uploadRoutes");
+app.use("/api/upload", uploadRoutes);
 mongoose
   .connect(process.env.MONGODB_URI)
   .then(() => {
